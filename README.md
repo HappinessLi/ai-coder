@@ -11,6 +11,7 @@ before claiming completion, and preserve handoff context.
 
 - `skills/`: copied Codex skills from `~/.codex/skills`.
 - `docs/skill-workflow.md`: how the skills are intended to work together.
+- `docs/ai-doc-output-standard.md`: canonical `ai/.doc/` output rules.
 - `AGENTS.md`: rules for AI agents working in this repository.
 
 ## Core Workflow
@@ -22,9 +23,13 @@ before claiming completion, and preserve handoff context.
 4. Verify each phase with tests, builds, or explicit success criteria.
 5. Capture handoff notes when work needs to continue in another session.
 
+## AI Document Output
+
+All AI-generated documents should be written under `ai/.doc/`. See
+`docs/ai-doc-output-standard.md` for the canonical directory layout.
+
 ## Branches
 
 - `master`: stable base.
 - `rel/rel_1.0.0`: release branch for version 1.0.0.
 - `dev/dev_1.0.0`: active development branch for version 1.0.0.
-

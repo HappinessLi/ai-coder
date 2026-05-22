@@ -23,6 +23,9 @@ codebase-locator / codebase-pattern-finder
 -> create-handoff or commit
 ```
 
+All document artifacts produced by this flow belong under `ai/.doc/`. The
+canonical layout is defined in `docs/ai-doc-output-standard.md`.
+
 ## Quality Skill Selection
 
 - Use `clean-code` for local readability: names, function length, comments,
@@ -63,4 +66,3 @@ Before marking a plan phase complete:
 5. Confirm behavior is protected by tests or verification.
 6. Confirm refactors are behavior-preserving and done in safe steps.
 7. Remove dead code, temporary debug code, and stale compatibility shims.
-

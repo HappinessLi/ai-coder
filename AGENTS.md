@@ -31,10 +31,13 @@ Use the quality skills as implementation guardrails:
 ## Operating Rules
 
 - Research before changing code unless the change is trivial.
+- Write all AI-generated documents under `ai/.doc/`; follow
+  `docs/ai-doc-output-standard.md`.
+- Do not create `thoughts/`, `docs/ai/`, `.scratch/`, or ad-hoc AI document
+  directories unless the user explicitly requests that exact path.
 - Do not use research-only skills to critique architecture; use quality skills
   for judgment and refactoring advice.
 - Use the smallest relevant set of quality skills for each task.
 - Keep changes small, reviewable, and behavior-preserving unless behavior change
   is explicitly part of the task.
 - Verify before claiming completion.
-
