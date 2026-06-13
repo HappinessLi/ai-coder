@@ -8,11 +8,28 @@ instead of scattering one-off instructions across projects.
 
 ## Skill Usage Model
 
-Use the existing workflow skills for execution:
+Use the AICoder workflow skills for behavior-changing execution:
+
+- `aicoder-start-spec`: clarify intent, scope, non-scope, constraints, and
+  acceptance criteria.
+- `aicoder-read-research`: read existing AI context and locate code; do not
+  create research documents.
+- `aicoder-grillme`: challenge the design before planning and the plan before
+  implementation.
+- `aicoder-create-plan`: create the single checkbox-driven plan document when
+  non-trivial work needs one.
+- `aicoder-implement-plan`: execute a plan phase by phase.
+- `aicoder-verification`: perform final review, debug, test, and acceptance
+  checks.
+- `aicoder-finishing-spec`: ask about commit, PR, handoff, research updates, and
+  final status.
+
+Use the existing support skills for execution:
 
 - `codebase-locator`: find relevant files and directories.
 - `codebase-pattern-finder`: find similar implementations and usage patterns.
-- `research-codebase`: document how the codebase works today.
+- `research-codebase`: document how the codebase works today only when starting
+  an independent knowledge workflow.
 - `create-plan`: create detailed implementation plans.
 - `implement-plan`: execute approved plans with verification.
 - `iterate-plan`: update plans after feedback.
@@ -30,7 +47,11 @@ Use the quality skills as implementation guardrails:
 
 ## Operating Rules
 
-- Research before changing code unless the change is trivial.
+- Clarify intent before changing code unless the change is trivial.
+- Use at most one default execution document: a checkbox-driven plan under
+  `ai/.doc/plans/`.
+- Do not create standalone spec, harness, research, or decision documents unless
+  explicitly requested or switching into an independent knowledge/handoff flow.
 - Write all AI-generated documents under `ai/.doc/`; follow
   `docs/ai-doc-output-standard.md`.
 - Do not create `thoughts/`, `docs/ai/`, `.scratch/`, or ad-hoc AI document

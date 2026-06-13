@@ -14,17 +14,24 @@ Use them together rather than choosing one family over the other.
 ## Default Development Flow
 
 ```text
-codebase-locator / codebase-pattern-finder
--> research-codebase
--> quality skill selection
--> create-plan
--> implement-plan
--> verification
--> create-handoff or commit
+aicoder-start-spec
+-> aicoder-read-research
+-> aicoder-grillme
+-> aicoder-create-plan
+-> aicoder-grillme
+-> aicoder-implement-plan
+-> aicoder-verification
+-> aicoder-finishing-spec
 ```
 
-All document artifacts produced by this flow belong under `ai/.doc/`. The
-canonical layout is defined in `docs/ai-doc-output-standard.md`.
+For non-trivial work, the default output is one checkbox-driven plan under
+`ai/.doc/plans/`. It contains task context, research context, implementation
+steps, verification, tests, and finishing decisions. Spec, harness, research,
+and decision documents are not default execution artifacts.
+
+`aicoder-read-research` is read-only. It consumes existing AI documents and
+locates code context with locator/pattern skills, but it does not call
+`research-codebase` or create research documents.
 
 ## Quality Skill Selection
 
@@ -66,3 +73,6 @@ Before marking a plan phase complete:
 5. Confirm behavior is protected by tests or verification.
 6. Confirm refactors are behavior-preserving and done in safe steps.
 7. Remove dead code, temporary debug code, and stale compatibility shims.
+8. Update the plan checkboxes only after the step or verification actually
+   completed.
+9. Do not enter the next phase until the phase gate checkbox is justified.

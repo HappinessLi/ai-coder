@@ -1,3 +1,0 @@
-display_name: Sync AICoder Skills
-short_description: Publish AICoder skills to global or project-local skill directories.
-default_prompt: Sync AICoder skills to a target skills directory. Start with a dry-run preview unless I explicitly ask to apply.
